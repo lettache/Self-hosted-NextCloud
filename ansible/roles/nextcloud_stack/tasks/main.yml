@@ -79,3 +79,27 @@
     - mount_out.rc != 0
     - "'already exists' not in mount_out.stderr"
   no_log: true
+
+- name: Развертывание скрипта резервного копирования
+  ansible.builtin.copy:
+    src: backup.sh
+    dest: /usr/local/bin/nc-backup.sh
+    mode: '0755'
+    owner: root
+    group: root
+
+- name: Развертывание скрипта восстановления после бэкапов
+  ansible.builtin.copy:
+    src: restore.sh
+    dest: /usr/local/bin/nc-restore.sh
+    mode: '0755'
+    owner: root
+    group: root
+
+- name: Создание директории для хранения бэкапов
+  ansible.builtin.file:
+    path: /srv/nextcloud/backups
+    state: directory
+    owner: vlk
+    group: vlk
+    mode: '0755'
