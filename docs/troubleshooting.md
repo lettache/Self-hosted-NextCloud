@@ -1,4 +1,4 @@
-# Troubleshooting: решённые кейсы
+# Troubleshooting
 
 ## 1. S3: InvalidStorageClass при загрузке файла
 

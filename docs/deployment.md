@@ -1,4 +1,4 @@
-# Deployment Guide
+# Deployment
 
 ## Предусловия control node (WSL2)
 

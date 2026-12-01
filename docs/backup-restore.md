@@ -1,4 +1,4 @@
-# Backup & Restore Runbook
+# Backup & Restore
 
 ## Что бэкапим и почему
 
@@ -39,4 +39,3 @@ sudo /usr/local/bin/nc-restore.sh
 7. DROP SCHEMA public CASCADE; CREATE SCHEMA public; + psql < dump.sql
 8. redis-cli FLUSHALL
 9. restart app
-
