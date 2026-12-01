@@ -61,7 +61,6 @@ curl -I http://192.168.118.49:8080
 + Deployment guide
 + Backup & Restore Runbook
 + Troubleshooting: решённые кейсы
-+ Roadmap
 
 ## Безопасность
 
