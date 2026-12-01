@@ -1,6 +1,22 @@
+# Секреты
 .env
 *.tfstate*
 *.pem
 id_ed25519*
 vault-password
 vault-pass.txt
+*.pem
+*.key
+
+# Ansible
+*.retry
+
+# Бэкапы (локальные копии)
+backups/
+*.bak
+*.sql
+nc-config-*.php
+
+# Логи и временное
+*.log
+.DS_Store
