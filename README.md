@@ -57,10 +57,10 @@ curl -I http://192.168.118.49:8080
 
 ## Документация
 
-+ Архитектура и обоснование решений
-+ Deployment guide
-+ Backup & Restore Runbook
-+ Troubleshooting: решённые кейсы
+* [Архитектура](docs/architecture.md)
+* [Deployment](docs/deployment.md)
+* [Backup & Restore](docs/backup-restore.md)
+* [Troubleshooting](docs/troubleshooting.md)
 
 ## Безопасность
 
