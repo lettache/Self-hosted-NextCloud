@@ -2,7 +2,7 @@
 
 Личный production-ориентированный проект: полностью автоматизированное
 развёртывание Nextcloud с внешним S3-хранилищем Cloud.ru,
-IaS (Ansible) и отработанное аварийное восстановление.
+IaC (Ansible) и отработанное аварийное восстановление.
 Уход от SaaS решения на платформе Яндекс Диск.
 
 ## Цели проекта
@@ -17,9 +17,9 @@ IaS (Ansible) и отработанное аварийное восстанов�
 ## Архитектура
 
 Control Node (WSL2)
-  │  ansible-playbook
-  ├──► nc-stage  (Ubuntu 26.04, Docker Compose, HTTP :8080, S3 bucket-stage)
-  └──► nc-prod   (VPS Ubuntu 24.04, HTTPS, S3 bucket-prod)
+  * ansible-playbook
+  * nc-stage - (Ubuntu 26.04, Docker Compose, HTTP :8080, S3 bucket-stage)
+  * nc-prod - (VPS Ubuntu 24.04, HTTPS, S3 bucket-prod)
 
 
 Стек Nextcloud (5 контейнеров):
