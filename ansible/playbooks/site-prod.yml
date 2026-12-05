@@ -1,0 +1,8 @@
+- name: Развёртывание Nextcloud prod
+  hosts: nc-prod
+  become: true
+  vars_files:
+    - ../vault/secrets.yml
+  roles:
+    - docker_host
+    - nextcloud_stack

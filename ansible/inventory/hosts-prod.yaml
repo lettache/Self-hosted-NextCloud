@@ -1,0 +1,6 @@
+all:
+  hosts:
+    nc-prod:
+      ansible_host: 152.228.123.221
+      ansible_user: vlk
+      ansible_python_interpreter: /usr/bin/python3

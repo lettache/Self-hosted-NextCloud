@@ -1,0 +1,8 @@
+nc_dir: /srv/nextcloud
+nc_port: 8080
+nc_domain: lettache.ru
+nc_trusted_domains: "lettache.ru localhost 152.228.123.221"
+s3_bucket: bucket-nc-prod
+s3_endpoint: s3.cloud.ru
+s3_region: ru-central-1
+letsencrypt_email: vl@dimirk.ru
