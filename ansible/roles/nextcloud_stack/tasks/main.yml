@@ -37,15 +37,48 @@
   changed_when: "'Created' in compose_out.stdout or 'Started' in compose_out.stdout"
   failed_when: compose_out.rc != 0
 
-- name: Ждём Nextcloud
-  ansible.builtin.uri:
-    url: "http://localhost:{{ nc_port }}/status.php"
-    return_content: yes
-    status_code: 200
-  register: nc_status
-  until: nc_status.content is search('"installed":true')
-  retries: 30
-  delay: 10
+- name: Установить certbot на хост
+  ansible.builtin.apt:
+    name:
+      - certbot
+      - python3-certbot-nginx
+    state: present
+    update_cache: yes
+  when: nc_domain != '192.168.118.49'
+
+- name: Создать директорию для webroot certbot
+  ansible.builtin.file:
+    path: /var/www/certbot
+    state: directory
+    mode: '0755'
+  when: nc_domain != '192.168.118.49'
+
+- name: Получить SSL-сертификат Let's Encrypt
+  ansible.builtin.command:
+    cmd: >
+      certbot certonly --webroot
+      -w /var/www/certbot
+      -d {{ nc_domain }}
+      --non-interactive
+      --agree-tos
+      -m {{ letsencrypt_email | default('admin@localhost') }}
+  register: certbot_result
+  changed_when: "'successfully' in certbot_result.stdout or 'is already' in certbot_result.stdout"
+  failed_when:
+    - certbot_result.rc != 0
+    - "'already exists' not in certbot_result.stderr"
+    - "'is already' not in certbot_result.stdout"
+  when: nc_domain != '192.168.118.49'
+  notify: Перезапустить docker
+
+- name: Настроить автопродление сертификата (cron)
+  ansible.builtin.cron:
+    name: "certbot renew"
+    minute: "30"
+    hour: "3"
+    job: "certbot renew --quiet --post-hook 'docker compose -f /srv/nextcloud/compose.yaml restart web'"
+    user: root
+  when: nc_domain != '192.168.118.49'  
 
 - name: Включить files_external
   ansible.builtin.command:
