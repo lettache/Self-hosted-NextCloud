@@ -25,15 +25,18 @@ services:
       - db                           # запуск после db и redis
       - redis
 
-  web:                               # nginx
+  web:
     image: nginx:alpine-slim
+    container_name: nextcloud-web
     restart: always
     ports:
-      - "8080:80"                    # порт 8080 на ВМ → порт 80 в контейнере
-
+      - "80:80"
+      - "443:443"
     volumes:
-      - ./web/nginx.conf:/etc/nginx/nginx.conf:ro   # конфиг
-      - nextcloud:/var/www/html:ro   
+      - ./web/nginx.conf:/etc/nginx/nginx.conf:ro
+      - nextcloud:/var/www/html:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro
     depends_on:
       - app
 
