@@ -40,7 +40,7 @@ ssh-copy-id vlk@<IP>
 ## Развертование и проверка результата
 
 ```bash
-ansible-playbook -i hosts.yaml ansible/playbooks/site.yml
+ansible-playbook -i ansible/inventory/hosts-prod.yaml ansible/playbooks/site-prod.yml
 
 ssh vlk@<IP> "docker compose -f /srv/nextcloud/compose.yaml ps"
 curl -I http://<IP>:8080
@@ -49,12 +49,12 @@ curl -I http://<IP>:8080
 ## Идемпотентность
 
 ```bash
-ansible-playbook -i hosts.yaml ansible/playbooks/site.yml
+ansible-playbook -i ansible/inventory/hosts-prod.yaml ansible/playbooks/site-prod.yml
 # PLAY RECAP: changed=0 failed=0
 ```
 
 ## Структура переменных
 
-* ansible/inventory/group_vars/all.yml — не секреты (nc_dir, nc_port, s3_bucket, s3_region, trusted_domains)
+* ansible/inventory/host_vars/nc-prod.yml — не секреты (nc_dir, nc_port, s3_bucket, s3_region, trusted_domains)
 
 * ansible/vault/secrets.yml — пароли и ключи (шифровано)
