@@ -49,3 +49,14 @@
 **Причина:** удалён том - нет маркера `.ncdata` в data directory
 
 **Фикс:** создать `.ncdata` с содержимым `# Nextcloud data directory`, chown www-data в restore.sh
+
+## 8. 502 Bad Gateway и 404 при настройке Nginx + PHP-FPM в Docker
+
+**Симптом:** Nginx отдаёт 502, в логах `recv() failed (104: Connection reset by peer) while reading response header from upstream`. После смены `proxy_pass` на `fastcgi_pass` появляется 404 от самого Nginx.
+**Причина:** 
+1. PHP-FPM понимает только протокол FastCGI, а не HTTP. Директива `proxy_pass http://app:9000` отправляет HTTP-запрос, который PHP-FPM не может обработать и сбрасывает соединение.
+2. После исправления на `fastcgi_pass` возникала 404, так как отсутствовала явная директива `root` на уровне `server` и правильное правило `try_files` для маршрутизации запросов к `/index.php`.
+**Фикс:** 
+- Использование `fastcgi_pass app:9000;`
+- Явное указание `root /var/www/html;` в блоке `server`.
+- Использование маршрутизации Nextcloud: `try_files $uri $uri/ /index.php$request_uri;` и корректных `fastcgi_param` (`SCRIPT_FILENAME`, `PATH_INFO`).
