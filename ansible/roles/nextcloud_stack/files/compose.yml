@@ -34,6 +34,7 @@ services:
       - "443:443"
     volumes:
       - ./web/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./web/nginx-uptime.conf:/etc/nginx/conf.d/uptime.conf:ro
       - nextcloud:/var/www/html:ro
       - /etc/letsencrypt:/etc/letsencrypt:ro
       - /var/www/certbot:/var/www/certbot:ro

@@ -6,3 +6,4 @@
   roles:
     - docker_host
     - nextcloud_stack
+    - uptime_kuma

@@ -1,0 +1,24 @@
+---
+- name: Создание директории для Uptime Kuma
+  ansible.builtin.file:
+    path: /srv/uptime-kuma
+    state: directory
+    mode: '0755'
+
+- name: Развёртывание compose.yaml для Uptime Kuma
+  ansible.builtin.copy:
+    src: compose.yaml
+    dest: /srv/uptime-kuma/compose.yaml
+    mode: '0644'
+
+- name: Развёртывание nginx-конфига для Uptime Kuma
+  ansible.builtin.copy:
+    src: nginx-uptime.conf
+    dest: /srv/nextcloud/web/nginx-uptime.conf
+    mode: '0644'
+  notify: Перезапустить nginx
+
+- name: Запуск Uptime Kuma
+  community.docker.docker_compose_v2:
+    project_src: /srv/uptime-kuma
+    state: present
