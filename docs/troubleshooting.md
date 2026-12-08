@@ -74,12 +74,6 @@
 ## 10. Nginx restart loop после добавления include для нового vhost
 
 **Симптом:** `nextcloud-web ... Restarting (1)`, все сайты недоступны.
-**Причина:** в `nginx.conf` указан `include /srv/nextcloud/web/nginx-uptime.conf;` —
-это путь на ХОСТЕ. В контейнер смонтирован только `nginx.conf`, остальными
-файлами он не видит → `open() failed (2: No such file or directory)`
-**Фикс:** монтировать дополнительный конфиг как volume
-`./web/nginx-uptime.conf:/etc/nginx/conf.d/uptime.conf:ro` и включить
-`include /etc/nginx/conf.d/uptime.conf;`.
-**Смежная** `proxy_pass http://127.0.0.1:3001` изнутри контейнера
-обращается к loopback самого контейнера, а не хоста. Решение — общая
-docker-сеть и обращение по имени сервиса (`http://uptime-kuma:3001`).
+**Причина:** в `nginx.conf` указан `include /srv/nextcloud/web/nginx-uptime.conf;` — это путь на ХОСТЕ. В контейнер смонтирован только `nginx.conf`, остальными файлами он не видит `open() failed (2: No such file or directory)`
+**Фикс:** монтировать дополнительный конфиг как volume `./web/nginx-uptime.conf:/etc/nginx/conf.d/uptime.conf:ro` и включить `include /etc/nginx/conf.d/uptime.conf;`.
+**Смежная** `proxy_pass http://127.0.0.1:3001` изнутри контейнера обращается к loopback самого контейнера, а не хоста. Решение — общая docker-сеть и обращение по имени сервиса (`http://uptime-kuma:3001`)
