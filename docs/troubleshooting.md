@@ -76,12 +76,10 @@
 **Симптом:** `nextcloud-web ... Restarting (1)`, все сайты недоступны.
 **Причина:** в `nginx.conf` указан `include /srv/nextcloud/web/nginx-uptime.conf;` —
 это путь на ХОСТЕ. В контейнер смонтирован только `nginx.conf`, остальными
-файлами он не видит → `open() failed (2: No such file or directory)` → emerg → exit 1.
+файлами он не видит → `open() failed (2: No such file or directory)`
 **Фикс:** монтировать дополнительный конфиг как volume
 `./web/nginx-uptime.conf:/etc/nginx/conf.d/uptime.conf:ro` и включить
 `include /etc/nginx/conf.d/uptime.conf;`.
-**Смежная грабля:** `proxy_pass http://127.0.0.1:3001` изнутри контейнера
+**Смежная** `proxy_pass http://127.0.0.1:3001` изнутри контейнера
 обращается к loopback самого контейнера, а не хоста. Решение — общая
 docker-сеть и обращение по имени сервиса (`http://uptime-kuma:3001`).
-**Урок:** любой путь в конфиге контейнеризованного сервиса — это путь
-ВНУТРИ контейнера. Проверяй `docker compose exec <svc> ls <path>` перед деплоем.
