@@ -76,6 +76,5 @@ log "==> Последние бэкапы в S3:"
 aws s3 ls "$BACKUP_REMOTE/" | grep "nc-backup" | tail -n 5
 
 log "==> ✅ Резервное копирование успешно завершено!"
-EOF
 
 sudo chmod +x /usr/local/bin/nc-backup.sh
