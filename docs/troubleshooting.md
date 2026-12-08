@@ -64,3 +64,9 @@
 - Использование `fastcgi_pass app:9000;`
 - Явное указание `root /var/www/html;` в блоке `server`.
 - Использование маршрутизации Nextcloud: `try_files $uri $uri/ /index.php$request_uri;` и корректных `fastcgi_param` (`SCRIPT_FILENAME`, `PATH_INFO`).
+
+## 9. AWS CLI: SSL certificate verify failed на S3-совместимых хранилищах
+
+**Симптом:** `SSL validation failed ... certificate verify failed: self-signed certificate in certificate chain`
+**Причина:** Отсутствие/устаревание корневых сертификатов CA в системе или рассинхронизация времени (NTP).
+**Фикс:** `export AWS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt`
