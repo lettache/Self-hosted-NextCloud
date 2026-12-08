@@ -37,6 +37,13 @@
   changed_when: "'Created' in compose_out.stdout or 'Started' in compose_out.stdout"
   failed_when: compose_out.rc != 0
 
+- name: Настройка AWS_CA_BUNDLE для всех пользователей
+  ansible.builtin.lineinfile:
+    path: /etc/environment
+    line: 'AWS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt'
+    state: present
+    create: yes 
+
 - name: Установить certbot на хост
   ansible.builtin.apt:
     name:
