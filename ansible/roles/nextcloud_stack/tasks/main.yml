@@ -120,13 +120,74 @@
     - "'already exists' not in mount_out.stderr"
   no_log: true
 
-- name: Развертывание скрипта резервного копирования
+- name: Установка gnupg, curl и unzip (зависимости для AWS CLI v2)
+  ansible.builtin.apt:
+    name:
+      - gnupg
+      - curl
+      - unzip
+    state: present
+    update_cache: yes
+
+- name: Скачивание и установка AWS CLI v2
+  ansible.builtin.shell: |
+    curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "/tmp/awscliv2.zip"
+    unzip -q /tmp/awscliv2.zip -d /tmp
+    /tmp/aws/install
+    rm -rf /tmp/aws /tmp/awscliv2.zip
+  args:
+    creates: /usr/local/bin/aws
+
+- name: Создание директории .aws для пользователя root
+  ansible.builtin.file:
+    path: /root/.aws
+    state: directory
+    mode: '0700'
+    owner: root
+    group: root
+
+- name: Развёртывание AWS credentials из Vault
+  ansible.builtin.template:
+    src: aws_credentials.j2
+    dest: /root/.aws/credentials
+    mode: '0600'
+    owner: root
+    group: root
+  no_log: true
+
+- name: Развёртывание AWS config (регион и endpoint)
+  ansible.builtin.template:
+    src: aws_config.j2
+    dest: /root/.aws/config
+    mode: '0600'
+    owner: root
+    group: root
+
+- name: Развёртывание скрипта бэкапа с S3-интеграцией
   ansible.builtin.copy:
     src: backup.sh
     dest: /usr/local/bin/nc-backup.sh
     mode: '0755'
     owner: root
     group: root
+
+- name: Создание файла с паролем шифрования (из Vault)
+  ansible.builtin.copy:
+    content: "{{ backup_passphrase }}"
+    dest: /root/.backup-passphrase
+    mode: '0600'
+    owner: root
+    group: root
+  no_log: true
+  when: backup_passphrase is defined
+
+- name: Настройка cron для ежедневного бэкапа в 03:00
+  ansible.builtin.cron:
+    name: "Nextcloud daily backup to S3"
+    minute: "0"
+    hour: "3"
+    job: "/usr/local/bin/nc-backup.sh >> /var/log/nc-backup.log 2>&1"
+    user: root
 
 - name: Развертывание скрипта восстановления после бэкапов
   ansible.builtin.copy:
